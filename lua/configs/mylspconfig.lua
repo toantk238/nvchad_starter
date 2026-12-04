@@ -250,6 +250,15 @@ local possible_lsp = {
     })
     vimLsp.enable "merman_lsp"
   end,
+  -- https://github.com/JFryy/systemd-lsp (installed via mason, or cargo install systemd-lsp)
+  ["systemd-lsp"] = function()
+    vimLsp.config("systemd_lsp", {
+      on_init = nvlsp.on_init,
+      on_attach = nvlsp.on_attach,
+      capabilities = nvlsp.capabilities,
+    })
+    vimLsp.enable "systemd_lsp"
+  end,
 }
 
 for command, lsp_setup in pairs(possible_lsp) do

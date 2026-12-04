@@ -75,6 +75,8 @@ M.mason = {
     "helm-ls",
     "just-lsp",
     "mdx-analyzer",
+    -- systemd unit files
+    "systemd-lsp",
   },
 }
 -- M.nvdash = { load_on_startup = true }

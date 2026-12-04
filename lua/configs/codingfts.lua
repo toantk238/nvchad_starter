@@ -25,6 +25,7 @@ local M = {
   "json",
   "terraform",
   "mermaid",
+  "systemd",
 }
 
 return M
