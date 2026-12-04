@@ -16,6 +16,7 @@ local M = {
   "cpp",
   "ruby",
   "html",
+  "htmldjango",
   "bash",
   "zsh",
   "sh",
