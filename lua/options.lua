@@ -7,18 +7,7 @@ require "nvchad.options"
 -- Verify if lemonade is installed
 
 if vim.fn.executable "lemonade" == 1 then
-  vim.g.clipboard = {
-    name = "lemonade",
-    copy = {
-      ["+"] = { "lemonade", "copy", "--host=127.0.0.1" },
-      ["*"] = { "lemonade", "copy", "--host=127.0.0.1" },
-    },
-    paste = {
-      ["+"] = { "lemonade", "paste", "--host=127.0.0.1" },
-      ["*"] = { "lemonade", "paste", "--host=127.0.0.1" },
-    },
-    cache_enabled = false,
-  }
+  vim.g.clipboard = require("custom.lemonade").clipboard()
 end
 
 if vim.fn.executable "win32yank.exe" == 1 then

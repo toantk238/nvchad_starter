@@ -2,18 +2,7 @@ return function(INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
   print("kitty sent:", INPUT_LINE_NUMBER, CURSOR_LINE, CURSOR_COLUMN)
   package.path = package.path .. ";" .. vim.fn.expand("$HOME") .. "/go/bin;"
   vim.opt.encoding = "utf-8"
-  vim.g.clipboard = {
-    name = "lemonade",
-    copy = {
-      ["+"] = { "lemonade", "copy", "--host=127.0.0.1" },
-      ["*"] = { "lemonade", "copy", "--host=127.0.0.1" },
-    },
-    paste = {
-      ["+"] = { "lemonade", "paste", "--host=127.0.0.1" },
-      ["*"] = { "lemonade", "paste", "--host=127.0.0.1" },
-    },
-    cache_enabled = false,
-  }
+  vim.g.clipboard = require("custom.lemonade").clipboard()
 
   vim.opt.clipboard = "unnamedplus"
   vim.opt.compatible = false
