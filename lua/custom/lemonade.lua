@@ -58,12 +58,11 @@ local function cmd(action)
   return args
 end
 
-local function copy(lines, regtype)
-  local text = table.concat(lines, "\n")
-  if regtype == "V" then
-    text = text .. "\n"
-  end
-  vim.system(cmd "copy", { stdin = text })
+-- For a linewise yank Neovim already ends `lines` with "", so the join ends in
+-- exactly one "\n" (as the builtin command provider sends). Adding another one
+-- doubled it: an extra blank line on every paste of `yy` text.
+local function copy(lines, _)
+  vim.system(cmd "copy", { stdin = table.concat(lines, "\n") })
 end
 
 local function paste()
