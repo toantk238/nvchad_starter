@@ -30,6 +30,11 @@ local M = {
     config = function()
       local null_ls = require "null-ls"
       null_ls.setup {
+        -- my.bigfile makes vim.lsp.start return nothing for a big buffer, which
+        -- none-ls reports as an error: don't ask for a client there at all
+        should_attach = function(bufnr)
+          return not require("my.bigfile").is_big(bufnr)
+        end,
         sources = {
           null_ls.builtins.formatting.stylua,
           null_ls.builtins.diagnostics.ktlint,
