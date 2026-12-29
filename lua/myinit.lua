@@ -15,6 +15,7 @@ end
 local filename_table = {
   ["ruby"] = { "Appfile", "Podfile", "Pluginfile", "Matchfile" },
   ["yaml"] = { "Podfile.lock" },
+  ["json"] = { "Package.resolved" },
 }
 
 local pattern_table = {
