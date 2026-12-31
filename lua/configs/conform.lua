@@ -19,6 +19,7 @@ local options = {
     xml = { "xmlformat" },
     ruby = { "rubocop" },
     yaml = { "yamlfmt" },
+    toml = { "taplo" },
     dart = { "dart_format" },
     markdown = { "deno_fmt" },
     groovy = { "groovy_lint" },

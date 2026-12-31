@@ -57,6 +57,8 @@ M.mason = {
     "yaml-language-server",
     "yamlfmt",
     "yamllint",
+    -- toml
+    "taplo",
     -- kotlin
     -- "kotlin-language-server"
     "ktlint",
