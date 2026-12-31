@@ -136,7 +136,10 @@ vim.api.nvim_create_user_command("PyrightOrganizeImports", organize_imports, {
 vim.lsp.config("pyright", {
   on_attach = nvlsp.on_attach,
   capabilities = nvlsp.capabilities,
-  on_init = nvlsp.on_init,
+  on_init = function(client, result)
+    nvlsp.on_init(client, result)
+    require("my.kitty_types").setup(client)
+  end,
   settings = {
     pyright = {
       disableTaggedHints = true,
